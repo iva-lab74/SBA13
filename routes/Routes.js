@@ -58,13 +58,21 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-//listing everything 
+//listing everything / with filtering by category query sting
 router.get('/', async (req, res) => {
     try {
+        const { category } = req.query;
+        const filter = {};
+
+        if (category) {
+            filter.category = category;
+        }
+
+
         const products = await Product.find();
         res.json(products);
     } catch (error) {
-        res.status(500).json({error: error.message});
+        res.status(500).json({ error: error.message });
     }
 });
 
