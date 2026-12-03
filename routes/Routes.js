@@ -77,6 +77,13 @@ router.get('/', async (req, res) => {
                 filter.price.$lte = Number(maxPrice);
             }
         }
+        const sort = {};
+        if (sortBy === 'price_asc') {
+            sort.price = 1;
+        }
+        if (sortBy === 'price_desc') {
+            sort.price = -1;
+        }
 
 
         const products = await Product.find(filter);
