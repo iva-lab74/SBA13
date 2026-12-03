@@ -17,7 +17,7 @@ router.post('/', async (req, res) => {
 });
 
 //fetching a product by its id
-router.get('/', async (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
         const product = await Product.findById(req.params.id);
         if (!product) {
@@ -32,7 +32,7 @@ router.get('/', async (req, res) => {
 
 
 //PUT (update a product)
-router.put('/', async (req, res) => {
+router.put('/:id', async (req, res) => {
     try {
         const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
         if (!product) {
@@ -46,7 +46,7 @@ router.put('/', async (req, res) => {
 });
 
 //delete a product 
-router.delete('/', async (req, res) => {
+router.delete('/:id', async (req, res) => {
     try {
         const product = await Product.findByIdAndDelete(req.params.id);
         if (!product) {
