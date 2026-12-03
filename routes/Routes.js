@@ -30,5 +30,25 @@ router.get('/', async (req, res) => {
 
 });
 
+
+//PUT (update a product)
+router.put('/', async (req, res) => {
+    try {
+        const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+        if (!product) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
+        res.json(product);
+    } catch (error) {
+        res.status(400).json({ error: error.message });
+    }
+
+});
+
+
+
+
+
+
 //export it
 module.exports = router;
