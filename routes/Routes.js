@@ -61,7 +61,7 @@ router.delete('/:id', async (req, res) => {
 //listing everything , with filtering by category query sting price
 router.get('/', async (req, res) => {
     try {
-        const { category } = req.query;
+        const { category, minPrice, maxPrice, sortBy, page, limit } = req.query;
         const filter = {};
 
         if (category) {
@@ -85,8 +85,12 @@ router.get('/', async (req, res) => {
             sort.price = -1;
         }
 
+        const pageNum = Number(page) || 1;
+        const limitNum = Number(limit) || 10;
+        const skip = (pageNum - 1) * limitNum;
 
-        const products = await Product.find(filter);
+
+        const products = await (await Product.find(filter)).sort(sort).skip(skip).limit(limitNum);
         res.json(products);
     } catch (error) {
         res.status(500).json({ error: error.message });
