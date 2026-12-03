@@ -9,7 +9,12 @@ const connectDB = require('./config/connection');
 
 connectDB();
 
+//bring in the router
+const Product = require('./routes/Routes');
+
 app.use(express.json());
+
+app.use('/api/products', Product);
 
 app.get('/', (req, res) => {
     res.send( 'Zenith is running');
